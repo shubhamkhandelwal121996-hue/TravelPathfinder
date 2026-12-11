@@ -3,25 +3,20 @@ from pathlib import Path
 
 import streamlit as st
 
-# ---------------------------------------------------------------------
-# Make the src-layout package importable when Streamlit is run from the
-# project root:
-#   streamlit run streamlit_app.py
-# ---------------------------------------------------------------------
 PROJECT_ROOT = Path(__file__).resolve().parent
 SRC_DIR = PROJECT_ROOT / "src"
 
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from travelpathfinder.TravelAgent import (  # noqa: E402
+from travelpathfinder.TravelAgent import (
     APP_NAME,
     resume_travel_agent,
     run_travel_agent,
 )
 
 
-# ================================ Page setup ================================
+# -------------------------------Page setup ---------------------------
 
 st.set_page_config(
     page_title="TravelPathfinder AI",
@@ -41,7 +36,7 @@ budget analysis, and day-by-day itineraries.
 )
 
 
-# ============================== Session state ================================
+# ------------------------------ Session state-----------------------------
 
 DEFAULTS = {
     "trip_result": None,
@@ -117,7 +112,7 @@ def show_trip_metadata(result: dict):
             st.caption(f"Reported LLM calls: {calls}")
 
 
-# ================================ Sidebar ====================================
+# -------------------------- Sidebar -------------------------------
 
 with st.sidebar:
     st.header("About")
@@ -140,7 +135,7 @@ with st.sidebar:
     st.caption("Human review is required before the final plan is generated.")
 
 
-# ============================== New trip form ================================
+# ------------------------------- New trip form -------------------------
 
 st.subheader("Plan a new trip")
 
@@ -186,14 +181,14 @@ if generate_trip:
             st.session_state.error_message = str(exc)
 
 
-# ============================== Error display ================================
+# --------------------Error display -----------------
 
 if st.session_state.error_message:
     st.error("Something went wrong while generating the travel plan.")
     st.exception(Exception(st.session_state.error_message))
 
 
-# ================================ Trip output ================================
+# ---------------Trip output------------------
 
 result = st.session_state.trip_result
 
